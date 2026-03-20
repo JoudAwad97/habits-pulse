@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse - Edit Habit</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-surface": "#1a1a2e",
+              "surface-container-lowest": "#ffffff",
+              "secondary-fixed-dim": "#c6bfff",
+              "primary": "#5341cd",
+              "outline-variant": "#c8c4d7",
+              "surface-container-high": "#e8e5ff",
+              "on-secondary-container": "#514c83",
+              "on-primary": "#ffffff",
+              "surface-container": "#efecff",
+              "secondary": "#5d5890",
+              "on-tertiary-container": "#e1ffed",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "on-secondary-fixed-variant": "#454077",
+              "on-surface-variant": "#474554",
+              "surface-tint": "#5847d2",
+              "surface-container-highest": "#e2e0fc",
+              "on-background": "#1a1a2e",
+              "surface-container-low": "#f5f2ff",
+              "background": "#fcf8ff",
+              "on-secondary-fixed": "#191249",
+              "primary-container": "#6c5ce7",
+              "surface-variant": "#e2e0fc",
+              "inverse-primary": "#c6bfff",
+              "inverse-on-surface": "#f2efff",
+              "on-tertiary-fixed": "#002114",
+              "on-primary-fixed": "#160066",
+              "on-primary-fixed-variant": "#4029ba",
+              "tertiary-fixed-dim": "#3fdfa5",
+              "surface": "#fcf8ff",
+              "surface-dim": "#dad7f3",
+              "on-tertiary-fixed-variant": "#005138",
+              "tertiary-container": "#00825c",
+              "on-error-container": "#93000a",
+              "tertiary-fixed": "#63fcc0",
+              "inverse-surface": "#2f2e43",
+              "primary-fixed": "#e4dfff",
+              "on-primary-container": "#faf6ff",
+              "error-container": "#ffdad6",
+              "surface-bright": "#fcf8ff",
+              "secondary-fixed": "#e4dfff",
+              "primary-fixed-dim": "#c6bfff",
+              "tertiary": "#006647",
+              "on-secondary": "#ffffff",
+              "on-tertiary": "#ffffff",
+              "outline": "#787586",
+              "secondary-container": "#c6bfff"
+            },
+            fontFamily: {
+              "manrope": ["Manrope", "sans-serif"],
+              "headline": ["Manrope", "sans-serif"],
+              "body": ["Manrope", "sans-serif"],
+              "label": ["Manrope", "sans-serif"]
+            },
+            borderRadius: {
+              "DEFAULT": "0.5rem",
+              "lg": "0.75rem",
+              "xl": "1rem",
+              "2xl": "1.5rem",
+              "3xl": "2rem",
+              "full": "9999px"
+            },
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        background: rgba(252, 248, 255, 0.8);
+      }
+      body {
+        min-height: 100dvh;
+      }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-manrope antialiased min-h-screen">
+<!-- Top Navigation -->
+<header class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-xl shadow-sm shadow-indigo-500/5 flex justify-between items-center px-6 py-4">
+<button class="p-1 hover:bg-surface-container rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">close</span>
+</button>
+<h1 class="font-bold text-lg tracking-tight text-primary">Edit Habit</h1>
+<button class="font-semibold text-primary text-sm hover:opacity-80 transition-opacity active:scale-95">Save</button>
+</header>
+<!-- Main Content -->
+<main class="pt-24 pb-32 px-6 max-w-lg mx-auto space-y-10">
+<!-- Habit Identity Section -->
+<section class="flex flex-col items-center justify-center space-y-8">
+<div class="relative">
+<div class="w-32 h-32 rounded-full bg-surface-container-low flex items-center justify-center text-6xl shadow-inner border-2 border-surface-container-highest overflow-hidden">
+                    🧘
+                </div>
+<button class="absolute bottom-1 right-1 p-2 bg-primary text-on-primary rounded-full shadow-lg border-2 border-background active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+</div>
+<div class="w-full space-y-3">
+<label class="block text-[11px] font-bold uppercase tracking-[0.1em] text-on-surface-variant/70 px-1">Habit Name</label>
+<input class="w-full bg-transparent border-b-2 border-outline-variant/30 focus:border-primary focus:ring-0 text-3xl font-extrabold text-on-surface px-1 py-3 transition-all placeholder:text-on-surface/20" placeholder="Name your ritual..." type="text" value="Meditate"/>
+</div>
+</section>
+<!-- Color Selection -->
+<section class="space-y-4">
+<h2 class="font-bold text-base text-on-surface">Choose Color</h2>
+<div class="grid grid-cols-4 gap-y-6 gap-x-4 place-items-center">
+<button class="w-10 h-10 rounded-full bg-indigo-500 ring-4 ring-primary ring-offset-4 ring-offset-background shadow-sm transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-emerald-500 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-rose-500 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-amber-500 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-sky-500 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-fuchsia-500 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-slate-700 hover:scale-110 transition-transform active:scale-90"></button>
+<button class="w-10 h-10 rounded-full bg-teal-500 hover:scale-110 transition-transform active:scale-90"></button>
+</div>
+</section>
+<!-- Schedule Configuration -->
+<section class="bg-surface-container-low rounded-3xl p-6 space-y-8 border border-surface-container-highest/50">
+<!-- Frequency Selector -->
+<div class="space-y-4">
+<h3 class="font-bold text-sm text-on-surface-variant">Frequency</h3>
+<div class="flex gap-1 bg-surface-container p-1 rounded-2xl">
+<button class="flex-1 py-2 rounded-xl bg-surface-container-lowest text-primary font-bold text-xs shadow-sm">Daily</button>
+<button class="flex-1 py-2 rounded-xl text-on-surface-variant font-semibold text-xs hover:bg-surface-container-highest transition-colors">Specific Days</button>
+<button class="flex-1 py-2 rounded-xl text-on-surface-variant font-semibold text-xs hover:bg-surface-container-highest transition-colors">X/week</button>
+</div>
+</div>
+<!-- Day Selector -->
+<div class="space-y-4">
+<h3 class="font-bold text-sm text-on-surface-variant">Repeat on</h3>
+<div class="flex justify-between items-center">
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-primary text-on-primary">M</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-primary text-on-primary">T</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-primary text-on-primary">W</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-primary text-on-primary">T</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-primary text-on-primary">F</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-surface-container-highest text-on-surface-variant/40">S</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center font-bold text-xs bg-surface-container-highest text-on-surface-variant/40">S</button>
+</div>
+</div>
+</section>
+<!-- Reminders -->
+<section class="space-y-4">
+<div class="flex items-center justify-between">
+<h2 class="font-bold text-base text-on-surface">Reminders</h2>
+<button class="text-primary font-bold text-xs flex items-center gap-1 hover:bg-primary/5 px-2 py-1 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm">add</span> Add
+                </button>
+</div>
+<div class="bg-surface-container-lowest rounded-2xl p-5 flex items-center justify-between shadow-sm border border-surface-container-highest">
+<div class="flex items-center gap-4">
+<div class="bg-primary-container/20 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-primary text-[22px]" style="font-variation-settings: 'FILL' 1;">notifications</span>
+</div>
+<div>
+<p class="font-extrabold text-2xl text-on-surface tracking-tight">9:00 AM</p>
+<p class="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest">Daily</p>
+</div>
+</div>
+<button class="w-12 h-6 bg-primary rounded-full relative flex items-center px-1 transition-all active:scale-95">
+<div class="w-4 h-4 bg-white rounded-full ml-auto shadow-sm"></div>
+</button>
+</div>
+</section>
+<!-- Destructive Actions -->
+<section class="grid grid-cols-2 gap-4 pt-4 pb-12">
+<button class="flex items-center justify-center gap-2 py-4 rounded-2xl bg-surface-container text-on-surface-variant font-bold uppercase text-[11px] tracking-widest hover:bg-surface-container-high transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">archive</span> Archive
+            </button>
+<button class="flex items-center justify-center gap-2 py-4 rounded-2xl bg-error-container/40 text-error font-bold uppercase text-[11px] tracking-widest hover:bg-error-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-lg">delete</span> Delete
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation -->
+<nav class="fixed bottom-0 left-0 w-full flex justify-around items-center px-4 pb-6 pt-2 bg-surface/80 backdrop-blur-xl rounded-t-[2rem] z-50 shadow-[0_-4px_20px_rgba(108,92,231,0.06)]">
+<div class="flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 bg-indigo-50/50 dark:bg-indigo-900/20 rounded-2xl px-4 py-2">
+<span class="material-symbols-outlined" data-icon="today">today</span>
+<span class="font-manrope font-semibold text-[10px] uppercase tracking-wider">Today</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 transition-opacity">
+<span class="material-symbols-outlined" data-icon="calendar_month">calendar_month</span>
+<span class="font-manrope font-semibold text-[10px] uppercase tracking-wider">Calendar</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 transition-opacity">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-manrope font-semibold text-[10px] uppercase tracking-wider">Stats</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-4 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 transition-opacity">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+<span class="font-manrope font-semibold text-[10px] uppercase tracking-wider">Add</span>
+</div>
+</nav>
+</body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse - Today</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary": "#ffffff",
+                "surface-container": "#1a1a2e",
+                "secondary": "#5d5890",
+                "on-tertiary-container": "#e1ffed",
+                "outline-variant": "#c8c4d7",
+                "surface-container-high": "#2a2a3e",
+                "on-secondary-container": "#c6bfff",
+                "surface-container-lowest": "#0f0f0f",
+                "secondary-fixed-dim": "#c6bfff",
+                "primary": "#5341cd",
+                "on-surface": "#f2efff",
+                "on-secondary-fixed": "#191249",
+                "surface-tint": "#5847d2",
+                "surface-container-highest": "#33334d",
+                "on-background": "#f2efff",
+                "surface-container-low": "#161626",
+                "background": "#0f0f0f",
+                "on-surface-variant": "#c8c4d7",
+                "on-error": "#ffffff",
+                "error": "#ffb4ab",
+                "on-secondary-fixed-variant": "#454077",
+                "surface-dim": "#11111e",
+                "on-tertiary-fixed-variant": "#005138",
+                "on-primary-fixed-variant": "#c6bfff",
+                "tertiary-fixed-dim": "#3fdfa5",
+                "surface": "#0f0f0f",
+                "surface-variant": "#474554",
+                "inverse-primary": "#5341cd",
+                "inverse-on-surface": "#1a1a2e",
+                "on-tertiary-fixed": "#002114",
+                "on-primary-fixed": "#e4dfff",
+                "primary-container": "#6c5ce7",
+                "outline": "#928f9f",
+                "secondary-container": "#454077",
+                "primary-fixed-dim": "#c6bfff",
+                "tertiary": "#63fcc0",
+                "on-secondary": "#ffffff",
+                "on-tertiary": "#003825",
+                "tertiary-fixed": "#63fcc0",
+                "inverse-surface": "#f2efff",
+                "primary-fixed": "#e4dfff",
+                "on-primary-container": "#faf6ff",
+                "error-container": "#93000a",
+                "surface-bright": "#1a1a2e",
+                "secondary-fixed": "#e4dfff",
+                "tertiary-container": "#00825c",
+                "on-error-container": "#ffdad6"
+              },
+              fontFamily: {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-ritual-gradient {
+            background: linear-gradient(135deg, #5341cd 0%, #6c5ce7 100%);
+        }
+        .glass-header {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            background-color: #0f0f0f;
+            color: #f2efff;
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-zinc-950/80 backdrop-blur-xl shadow-sm dark:shadow-none h-16 flex items-center justify-between px-6">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 active:scale-95 duration-200 ease-out cursor-pointer" data-icon="menu">menu</span>
+<h1 class="font-['Manrope'] font-bold tracking-tight text-2xl font-black text-slate-900 dark:text-slate-50 tracking-tighter">Pulse</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-slate-500 dark:text-zinc-500 hover:opacity-80 transition-opacity cursor-pointer" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-high overflow-hidden border border-outline-variant/20">
+<img class="w-full h-full object-cover" data-alt="User profile avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTk_yneO8ISo6iAR5fYmEBu4HBJom8iufnD1mnU6y5GUchFzWPcJzH2RcWbtexsFcF1_UPkb0zxs--b_O9_m7y43b-FOaOsvIlZ1eZGvtG5GOiwMOT6LIm4HnXsmWGtPEN_hCOsL9TIinl3lrWLv6lXOh_8x4AqwcDsb0BUWAkhX6vb14TR4jr83CNl8TePlSvnqz5v7GRnjFn4nNq9GdKYXHH6Tc3JRpwkGu1RhtWZS2oDIQ3ubUsrFf9bbXZAEA8jGMtRyQM8eU"/>
+</div>
+</div>
+</header>
+<main class="pt-24 px-6 max-w-2xl mx-auto">
+<!-- Date Header -->
+<div class="mb-10">
+<p class="font-headline text-on-surface-variant font-semibold tracking-widest uppercase text-xs mb-1">Thursday</p>
+<h2 class="font-headline text-4xl font-extrabold tracking-tight text-on-surface">October 24</h2>
+</div>
+<!-- Hero Streak Section -->
+<section class="relative mb-12 flex flex-col items-center justify-center py-8">
+<div class="relative w-64 h-64 flex items-center justify-center">
+<!-- Outer Ring Track -->
+<svg class="absolute inset-0 w-full h-full transform -rotate-90">
+<circle class="text-surface-container-highest" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-tertiary" cx="128" cy="128" fill="transparent" r="110" stroke="currentColor" stroke-dasharray="690" stroke-dashoffset="180" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="text-center z-10">
+<span class="font-headline text-7xl font-black tracking-tighter text-on-surface block" style="font-variant-numeric: tabular-nums;">12</span>
+<p class="font-headline font-bold text-on-surface-variant tracking-widest uppercase text-xs">day streak</p>
+</div>
+<!-- Decorative Orbs -->
+<div class="absolute -top-4 -right-4 w-12 h-12 bg-ritual-gradient rounded-full blur-xl opacity-40"></div>
+<div class="absolute -bottom-6 -left-2 w-16 h-16 bg-tertiary/20 rounded-full blur-2xl opacity-30"></div>
+</div>
+</section>
+<!-- Habits List -->
+<section class="space-y-6">
+<h3 class="font-headline text-xl font-bold text-on-surface px-1">Today's Rituals</h3>
+<div class="grid gap-6">
+<!-- Drink Water (Completed) -->
+<div class="group relative bg-surface-container-low p-6 rounded-3xl transition-all duration-300 hover:scale-[1.01] overflow-hidden">
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl" data-icon="water_drop">water_drop</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold text-on-surface">Drink Water</h4>
+<p class="font-body text-sm text-on-surface-variant">Daily hydration goal</p>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary shadow-lg shadow-tertiary/20">
+<span class="material-symbols-outlined text-xl" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<!-- Completed Fill Effect -->
+<div class="absolute inset-0 bg-tertiary/5 opacity-100"></div>
+</div>
+<!-- Read 30 mins (Completed) -->
+<div class="group relative bg-surface-container-low p-6 rounded-3xl transition-all duration-300 hover:scale-[1.01] overflow-hidden">
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_stories">auto_stories</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold text-on-surface">Read 30 mins</h4>
+<p class="font-body text-sm text-on-surface-variant">Continuous learning</p>
+</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-tertiary flex items-center justify-center text-on-tertiary shadow-lg shadow-tertiary/20">
+<span class="material-symbols-outlined text-xl" data-icon="check" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check</span>
+</div>
+</div>
+<div class="absolute inset-0 bg-tertiary/5 opacity-100"></div>
+</div>
+<!-- Gym Workout (Not Completed) -->
+<div class="group relative bg-surface-container-lowest p-6 rounded-3xl transition-all duration-300 hover:scale-[1.01] shadow-sm">
+<div class="flex items-center justify-between relative z-10">
+<div class="flex items-center gap-5">
+<div class="w-14 h-14 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-3xl" data-icon="fitness_center">fitness_center</span>
+</div>
+<div>
+<h4 class="font-headline text-lg font-bold text-on-surface">Gym Workout</h4>
+<p class="font-body text-sm text-on-surface-variant">Strength training session</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full border-2 border-outline-variant flex items-center justify-center text-outline-variant hover:border-primary hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="add">add</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-slate-50/80 dark:bg-zinc-950/80 backdrop-blur-xl rounded-t-[2rem] shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<div class="flex flex-col items-center justify-center bg-indigo-100/50 dark:bg-indigo-500/20 text-indigo-700 dark:text-indigo-300 rounded-2xl px-5 py-2 active:scale-90 transition-transform duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="calendar_today" data-weight="fill" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-widest mt-1">Today</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-zinc-500 px-5 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-transform duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-widest mt-1">Insights</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-zinc-500 px-5 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-transform duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="auto_stories">auto_stories</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-widest mt-1">Library</span>
+</div>
+<div class="flex flex-col items-center justify-center text-slate-400 dark:text-zinc-500 px-5 py-2 hover:text-indigo-500 dark:hover:text-indigo-300 active:scale-90 transition-transform duration-300 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-['Manrope'] text-[10px] font-bold uppercase tracking-widest mt-1">Settings</span>
+</div>
+</nav>
+<!-- Contextual FAB -->
+<button class="fixed bottom-24 right-6 w-16 h-16 rounded-full bg-ritual-gradient text-on-primary flex items-center justify-center shadow-2xl shadow-primary/40 active:scale-90 transition-transform duration-300 z-40">
+<span class="material-symbols-outlined text-3xl" data-icon="add">add</span>
+</button>
+</body></html>

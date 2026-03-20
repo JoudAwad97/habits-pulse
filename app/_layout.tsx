@@ -1,42 +1,88 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { useEffect, useRef, useState } from 'react';
+import { AppState, AppStateStatus } from 'react-native';
+import { Stack, useRouter } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
-import { useEffect } from 'react';
-import 'react-native-reanimated';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { getDatabase } from '@/db/database';
+import { runMigrations } from '@/db/migrations';
+import { useHabitStore } from '@/stores/habitStore';
+import { useCompletionStore } from '@/stores/completionStore';
+import { useSettingsStore } from '@/stores/settingsStore';
+import { useTheme } from '@/hooks/useTheme';
+import { getTodayString } from '@/utils/dateUtils';
+import { incrementSessionCount } from '@/utils/reviewService';
+import '../global.css';
 
-import { useColorScheme } from '@/components/useColorScheme';
-
-export {
-  // Catch any errors thrown by the Layout component.
-  ErrorBoundary,
-} from 'expo-router';
+export { ErrorBoundary } from 'expo-router';
 
 export const unstable_settings = {
-  // Ensure that reloading on `/modal` keeps a back button present.
   initialRouteName: '(tabs)',
 };
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
-  const [loaded, error] = useFonts({
-    SpaceMono: require('../assets/fonts/SpaceMono-Regular.ttf'),
+  const router = useRouter();
+  const [dbReady, setDbReady] = useState(false);
+  const loadHabits = useHabitStore((s) => s.loadHabits);
+  const loadCompletions = useCompletionStore((s) => s.loadTodayCompletions);
+  const loadSettings = useSettingsStore((s) => s.loadSettings);
+  const isSettingsLoaded = useSettingsStore((s) => s.isLoaded);
+  const onboardingCompleted = useSettingsStore((s) => s.settings.onboardingCompleted);
+
+  const [fontsLoaded] = useFonts({
+    'Manrope': require('@expo-google-fonts/manrope/400Regular/Manrope_400Regular.ttf'),
+    'Manrope-Medium': require('@expo-google-fonts/manrope/500Medium/Manrope_500Medium.ttf'),
+    'Manrope-SemiBold': require('@expo-google-fonts/manrope/600SemiBold/Manrope_600SemiBold.ttf'),
+    'Manrope-Bold': require('@expo-google-fonts/manrope/700Bold/Manrope_700Bold.ttf'),
+    'Inter': require('@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf'),
+    'Inter-Medium': require('@expo-google-fonts/inter/500Medium/Inter_500Medium.ttf'),
+    'Inter-SemiBold': require('@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf'),
   });
 
-  // Expo Router uses Error Boundaries to catch errors in the navigation tree.
   useEffect(() => {
-    if (error) throw error;
-  }, [error]);
-
-  useEffect(() => {
-    if (loaded) {
-      SplashScreen.hideAsync();
+    async function init() {
+      try {
+        const db = await getDatabase();
+        await runMigrations(db);
+        setDbReady(true);
+        await Promise.all([loadHabits(), loadCompletions(), loadSettings()]);
+        await incrementSessionCount();
+      } catch (e) {
+        console.error('Failed to initialize:', e);
+      }
     }
-  }, [loaded]);
+    init();
+  }, []);
 
-  if (!loaded) {
+  // Midnight rollover: refresh data when day changes or app comes back to foreground
+  const lastDateRef = useRef(getTodayString());
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state: AppStateStatus) => {
+      if (state === 'active') {
+        const currentDate = getTodayString();
+        if (currentDate !== lastDateRef.current) {
+          lastDateRef.current = currentDate;
+          loadHabits();
+          loadCompletions();
+        }
+      }
+    });
+    return () => subscription.remove();
+  }, [loadHabits, loadCompletions]);
+
+  useEffect(() => {
+    if (fontsLoaded && isSettingsLoaded && dbReady) {
+      SplashScreen.hideAsync();
+      if (!onboardingCompleted) {
+        router.replace('/onboarding');
+      }
+    }
+  }, [fontsLoaded, isSettingsLoaded, dbReady, onboardingCompleted]);
+
+  if (!fontsLoaded || !isSettingsLoaded || !dbReady) {
     return null;
   }
 
@@ -44,14 +90,46 @@ export default function RootLayout() {
 }
 
 function RootLayoutNav() {
-  const colorScheme = useColorScheme();
+  const { isDark } = useTheme();
 
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal' }} />
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <StatusBar style={isDark ? 'light' : 'dark'} />
+      <Stack screenOptions={{ headerShown: false }}>
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen
+          name="habit/create"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
+        <Stack.Screen
+          name="habit/[id]"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
+        <Stack.Screen
+          name="calendar/[date]"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="habit/share"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
+        <Stack.Screen
+          name="settings"
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+          name="onboarding"
+          options={{ headerShown: false, gestureEnabled: false }}
+        />
+        <Stack.Screen
+          name="year-review"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
+        <Stack.Screen
+          name="month-review"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
       </Stack>
-    </ThemeProvider>
+    </GestureHandlerRootView>
   );
 }

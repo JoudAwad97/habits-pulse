@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pulse - Pay once. Build habits forever.</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-fixed-variant": "#454077",
+              "surface-variant": "#e2e0fc",
+              "on-background": "#1a1a2e",
+              "surface-tint": "#5847d2",
+              "on-error-container": "#93000a",
+              "outline-variant": "#c8c4d7",
+              "on-primary-container": "#faf6ff",
+              "inverse-surface": "#2f2e43",
+              "primary-fixed-dim": "#c6bfff",
+              "primary-fixed": "#e4dfff",
+              "on-secondary-fixed": "#191249",
+              "secondary-container": "#c6bfff",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-high": "#e8e5ff",
+              "tertiary": "#006647",
+              "surface-bright": "#fcf8ff",
+              "on-primary-fixed": "#160066",
+              "inverse-primary": "#c6bfff",
+              "secondary-fixed-dim": "#c6bfff",
+              "on-primary": "#ffffff",
+              "on-tertiary-container": "#e1ffed",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#474554",
+              "surface-container-highest": "#e2e0fc",
+              "surface-container": "#efecff",
+              "primary": "#5341cd",
+              "tertiary-fixed": "#63fcc0",
+              "surface-container-low": "#f5f2ff",
+              "primary-container": "#6c5ce7",
+              "inverse-on-surface": "#f2efff",
+              "on-tertiary-fixed-variant": "#005138",
+              "error": "#ba1a1a",
+              "tertiary-container": "#00825c",
+              "secondary-fixed": "#e4dfff",
+              "on-secondary": "#ffffff",
+              "tertiary-fixed-dim": "#3fdfa5",
+              "error-container": "#ffdad6",
+              "secondary": "#5d5890",
+              "on-surface": "#1a1a2e",
+              "surface-dim": "#dad7f3",
+              "surface": "#fcf8ff",
+              "on-secondary-container": "#514c83",
+              "background": "#fcf8ff",
+              "on-primary-fixed-variant": "#4029ba",
+              "on-tertiary-fixed": "#002114",
+              "outline": "#787586",
+              "on-error": "#ffffff",
+              "obsidian-dark": "#0f172a",
+              "obsidian-deep": "#020617"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .ease-spring {
+        transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
+      }
+      .text-gradient {
+        background: linear-gradient(135deg, #5341cd 0%, #6c5ce7 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .glow-pulse {
+        box-shadow: 0 0 25px rgba(83, 65, 205, 0.15);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 transition-all duration-300 glass border-b border-indigo-100/50">
+<div class="flex justify-between items-center w-full px-6 py-5 max-w-7xl mx-auto">
+<div class="text-2xl font-extrabold tracking-tighter text-on-surface font-headline flex items-center gap-2">
+<span class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xl">bolt</span>
+</span>
+            Pulse
+        </div>
+<div class="hidden md:flex items-center gap-10">
+<a class="text-primary font-bold border-b-2 border-primary font-headline tracking-tight py-1" href="#">Features</a>
+<a class="text-on-surface/70 hover:text-on-surface font-headline font-semibold tracking-tight transition-all duration-300" href="#">Methodology</a>
+<a class="text-on-surface/70 hover:text-on-surface font-headline font-semibold tracking-tight transition-all duration-300" href="#">Pricing</a>
+</div>
+<button class="bg-primary text-on-primary px-7 py-3 rounded-full font-label text-sm font-bold uppercase tracking-wider hover:shadow-lg hover:shadow-primary/20 transition-all active:scale-95 duration-200 ease-spring">
+            Get Started
+        </button>
+</div>
+</nav>
+<main class="pt-40">
+<!-- Hero Section -->
+<section class="max-w-7xl mx-auto px-6 mb-48 relative">
+<div class="flex flex-col items-center text-center mb-24">
+<h1 class="font-headline text-5xl md:text-8xl font-extrabold tracking-tight text-on-surface mb-8 leading-[1.1]">
+                Pay once. <br/><span class="text-gradient">Build habits forever.</span>
+</h1>
+<p class="max-w-2xl text-xl text-on-surface-variant font-body mb-12 leading-relaxed opacity-90">
+                The Streaks alternative for everyone. A beautifully designed, one-time purchase habit tracker. 
+                <span class="block font-bold text-primary mt-3">One-time payment. No subscriptions.</span>
+</p>
+<div class="flex flex-col items-center gap-8">
+<div class="flex flex-col sm:flex-row gap-5">
+<button class="bg-obsidian-dark text-white px-9 py-4 rounded-2xl font-headline font-bold flex items-center gap-4 hover:bg-obsidian-deep hover:shadow-xl hover:shadow-obsidian-dark/10 transition-all duration-300 group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">apple</span>
+<div class="text-left">
+<div class="text-[10px] uppercase leading-none opacity-60 tracking-widest font-bold">Download on the</div>
+<div class="text-lg leading-none">App Store</div>
+</div>
+</button>
+<button class="bg-obsidian-dark text-white px-9 py-4 rounded-2xl font-headline font-bold flex items-center gap-4 hover:bg-obsidian-deep hover:shadow-xl hover:shadow-obsidian-dark/10 transition-all duration-300 group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">play_arrow</span>
+<div class="text-left">
+<div class="text-[10px] uppercase leading-none opacity-60 tracking-widest font-bold">Get it on</div>
+<div class="text-lg leading-none">Google Play</div>
+</div>
+</button>
+</div>
+<div class="flex items-center gap-3 text-on-surface-variant font-semibold">
+<span class="material-symbols-outlined text-tertiary">verified_user</span>
+                    Only $3.99 forever.
+                </div>
+</div>
+</div>
+<!-- Hero Mockups - Improved Composition -->
+<div class="relative flex justify-center items-center h-[500px] md:h-[700px]">
+<!-- Glass Background Elements -->
+<div class="absolute inset-0 flex justify-center items-center -z-10 overflow-visible">
+<div class="w-[800px] h-[800px] bg-primary/5 rounded-full blur-[140px]"></div>
+<div class="absolute top-1/4 left-1/4 w-64 h-64 glass rounded-3xl rotate-12 border border-white/50 shadow-2xl opacity-40"></div>
+<div class="absolute bottom-1/4 right-1/4 w-48 h-48 glass rounded-full -rotate-12 border border-white/50 shadow-2xl opacity-30"></div>
+</div>
+<!-- Dynamic Device Layout -->
+<div class="relative flex items-center justify-center w-full max-w-5xl">
+<!-- Secondary Screen (Left) -->
+<div class="absolute left-0 md:left-[5%] transform -rotate-[12deg] -translate-y-8 md:-translate-y-16 scale-90 md:scale-100 transition-transform duration-700 hover:-rotate-[8deg]">
+<div class="w-64 md:w-80 p-3 bg-surface-container-highest/60 backdrop-blur-md rounded-[3.5rem] shadow-2xl border border-white/40">
+<div class="aspect-[9/19.5] rounded-[2.8rem] overflow-hidden bg-white ring-1 ring-black/5">
+<img alt="Pulse App Habit Dashboard" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDE5rV10U8AOrMFZbDrSXuEVeHYSYP_ADNotHUC_omnDbrUIUvbHVNAePEfDhax976Q-1LWXP6CXiqFI4DlLSl6LzYkRssAiAsO2edHp9qB6Y8WNeOAD0_GJLKxpkmZaoS_61AxBNQ23bf09O8TPQ9RxTUydJkBiXciovVRFpzo2tiFjirBjRjrH4TGMMm_lP0cUV9MCWQ4eMa_WLkJel_CO8wNJppWyImlriz4pLzpj5U8DdILA36tbbK_-nCK84pXFLWy9DfGrQk"/>
+</div>
+</div>
+</div>
+<!-- Main Screen (Center) -->
+<div class="z-20 transform scale-100 md:scale-110 shadow-2xl transition-transform duration-700 hover:scale-[1.12]">
+<div class="w-72 md:w-88 p-3.5 bg-white rounded-[3.8rem] shadow-3xl ring-1 ring-black/10">
+<div class="aspect-[9/19.5] rounded-[3rem] overflow-hidden bg-white">
+<img alt="Pulse App Visualization" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBXrcdxDTFv02n2QBYoIBrh5t8RJizoVC-vg6P-ZnIa5ibAlBjpkPHsTbjhGAnLBIZg2W3JbbPMcub7s-OefyD9RBe3cNpFbTBxQ9ksae4AsduOR_BtsHYIkPWBK0lStVKFQCpz74Loje6upDnBsRMZae7SNwYm9EJIVC2LWgBpOu7HgEyT1GibPkDGDjTdCBqh4t5GiAF-Q5z6znerxzTKKnANEitwYRKD2QQxVld1JdDwbpf01K7Mvg-kIa4Z5bdXqdts7kJcn-4"/>
+</div>
+</div>
+</div>
+<!-- Detail Screen (Right) -->
+<div class="absolute right-0 md:right-[5%] transform rotate-[8deg] translate-y-4 md:translate-y-12 scale-90 md:scale-100 transition-transform duration-700 hover:rotate-[4deg]">
+<div class="w-64 md:w-80 p-3 bg-primary-container/40 backdrop-blur-md rounded-[3.5rem] shadow-2xl border border-white/30">
+<div class="aspect-[9/19.5] rounded-[2.8rem] overflow-hidden bg-white ring-1 ring-black/5">
+<div class="w-full h-full bg-surface flex flex-col items-center justify-center p-8 text-center">
+<span class="material-symbols-outlined text-primary text-6xl mb-4">analytics</span>
+<h4 class="font-headline font-bold text-xl mb-2">Deep Insights</h4>
+<p class="text-sm text-on-surface-variant">Your progress, visualized with precision.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid - Improved Rhythm & Clarity -->
+<section class="max-w-7xl mx-auto px-6 mb-56">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+<div class="group p-12 rounded-[2.5rem] bg-white border border-outline-variant/30 hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 hover:-translate-y-2">
+<div class="w-16 h-16 rounded-2xl bg-primary-container/20 flex items-center justify-center mb-10 group-hover:bg-primary-container/30 transition-colors">
+<span class="material-symbols-outlined text-primary text-4xl">bolt</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-5 text-on-surface">Streak Tracking</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg mb-8">
+                    Visualize your momentum with high-impact streak counters. Built with premium typography to make every day count.
+                </p>
+<div class="pt-8 border-t border-outline-variant/20 flex items-end">
+<span class="font-headline text-5xl font-extrabold text-primary">365</span>
+<span class="text-xs font-label uppercase tracking-[0.2em] ml-3 mb-2 text-on-surface-variant font-bold">Day streak</span>
+</div>
+</div>
+<div class="group p-12 rounded-[2.5rem] bg-white border border-outline-variant/30 hover:border-tertiary/30 hover:shadow-2xl hover:shadow-tertiary/5 transition-all duration-500 hover:-translate-y-2">
+<div class="w-16 h-16 rounded-2xl bg-tertiary-container/20 flex items-center justify-center mb-10 group-hover:bg-tertiary-container/30 transition-colors">
+<span class="material-symbols-outlined text-tertiary text-4xl">shield_lock</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-5 text-on-surface">Privacy First</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                    No accounts. No cloud syncing. Your data stays on your device, exactly where it belongs. One-time payment. No subscriptions.
+                </p>
+</div>
+<div class="group p-12 rounded-[2.5rem] bg-white border border-outline-variant/30 hover:border-secondary/30 hover:shadow-2xl hover:shadow-secondary/5 transition-all duration-500 hover:-translate-y-2">
+<div class="w-16 h-16 rounded-2xl bg-secondary-container/20 flex items-center justify-center mb-10 group-hover:bg-secondary-container/30 transition-colors">
+<span class="material-symbols-outlined text-secondary text-4xl">calendar_today</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-5 text-on-surface">Flexible Tracking</h3>
+<p class="text-on-surface-variant leading-relaxed text-lg">
+                    Not every habit is daily. Set custom schedules for gym sessions, deep work, or weekend rituals with zero friction.
+                </p>
+</div>
+</div>
+</section>
+<!-- Simple Math Section - Redesigned Comparison -->
+<section class="max-w-6xl mx-auto px-6 mb-56">
+<div class="text-center mb-20">
+<h2 class="font-headline text-4xl md:text-5xl font-extrabold mb-6">Simple Math</h2>
+<p class="text-on-surface-variant text-xl">We don't believe in digital rent. Own your tools forever.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+<!-- The Others (Duller) -->
+<div class="p-10 rounded-[2.5rem] bg-surface-container-low border border-outline-variant/30 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+<h4 class="font-headline text-2xl font-bold mb-8 text-on-surface-variant">The Subscriptions</h4>
+<div class="space-y-6">
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant font-medium">Monthly Fee</span>
+<span class="text-on-surface-variant font-bold">$4.99 / mo</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant font-medium">1 Year Cost</span>
+<span class="text-on-surface-variant font-bold">$59.88</span>
+</div>
+<div class="flex justify-between items-center py-4 border-b border-outline-variant/20">
+<span class="text-on-surface-variant font-medium">3 Year Cost</span>
+<span class="text-on-surface-variant font-bold">$179.64</span>
+</div>
+<div class="pt-6">
+<p class="text-sm italic text-on-surface-variant/70">"You stop paying, you lose your data and habits."</p>
+</div>
+</div>
+</div>
+<!-- Pulse (Premium/Glow) -->
+<div class="relative group">
+<div class="absolute -inset-1 bg-gradient-to-r from-primary to-primary-container rounded-[3rem] blur opacity-25 group-hover:opacity-40 transition duration-1000 group-hover:duration-200"></div>
+<div class="relative p-12 rounded-[3rem] bg-white shadow-2xl glow-pulse border-2 border-primary/20">
+<span class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary text-[10px] font-black uppercase tracking-[0.25em] px-8 py-2 rounded-full shadow-lg">One-Time Ritual</span>
+<div class="text-center">
+<h4 class="font-headline text-3xl font-extrabold mb-8 text-primary">Pulse Premium</h4>
+<div class="mb-12">
+<span class="font-headline text-8xl font-black text-on-surface tracking-tighter">$3.99</span>
+<span class="text-primary font-black text-2xl ml-2 uppercase tracking-tight">Forever</span>
+</div>
+<ul class="space-y-5 mb-12 text-left max-w-sm mx-auto">
+<li class="flex items-center gap-4 text-on-surface font-semibold text-lg">
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-1 rounded-full">check</span>
+                                Pay once, own forever
+                            </li>
+<li class="flex items-center gap-4 text-on-surface font-semibold text-lg">
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-1 rounded-full">check</span>
+                                Unlimited everything
+                            </li>
+<li class="flex items-center gap-4 text-on-surface font-semibold text-lg">
+<span class="material-symbols-outlined text-tertiary bg-tertiary/10 p-1 rounded-full">check</span>
+                                Zero tracking or cloud accounts
+                            </li>
+</ul>
+<div class="flex flex-col sm:flex-row gap-4 justify-center">
+<button class="bg-obsidian-dark text-white px-8 py-4 rounded-2xl font-headline font-bold flex items-center gap-3 hover:bg-obsidian-deep transition-all duration-300">
+<span class="material-symbols-outlined">apple</span>
+                                App Store
+                            </button>
+<button class="bg-obsidian-dark text-white px-8 py-4 rounded-2xl font-headline font-bold flex items-center gap-3 hover:bg-obsidian-deep transition-all duration-300">
+<span class="material-symbols-outlined">play_arrow</span>
+                                Play Store
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA - Improved Depth -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="bg-obsidian-dark text-white p-20 rounded-[4rem] text-center relative overflow-hidden shadow-3xl">
+<!-- Background Decorations -->
+<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[120px]"></div>
+<div class="absolute bottom-0 left-0 w-[400px] h-[400px] bg-tertiary/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-[100px]"></div>
+<div class="relative z-10">
+<h2 class="font-headline text-4xl md:text-6xl font-extrabold mb-8 leading-tight">Ready to start <br/>your ritual?</h2>
+<p class="mb-14 text-xl text-primary-fixed/80 max-w-2xl mx-auto leading-relaxed">
+                    Join 50,000+ humans tracking their progress without the monthly tax. 
+                    <span class="block mt-4 font-bold text-white">One-time payment. No subscriptions.</span>
+</p>
+<div class="flex flex-col sm:flex-row justify-center gap-6">
+<button class="bg-white text-obsidian-dark px-12 py-5 rounded-2xl font-headline font-bold flex items-center justify-center gap-4 hover:bg-surface-bright transition-all active:scale-95 shadow-2xl group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">apple</span>
+<div class="text-left">
+<div class="text-[10px] uppercase leading-none opacity-60 font-black tracking-widest">Download on the</div>
+<div class="text-xl leading-none">App Store</div>
+</div>
+</button>
+<button class="bg-white text-obsidian-dark px-12 py-5 rounded-2xl font-headline font-bold flex items-center justify-center gap-4 hover:bg-surface-bright transition-all active:scale-95 shadow-2xl group">
+<span class="material-symbols-outlined text-3xl group-hover:scale-110 transition-transform">play_arrow</span>
+<div class="text-left">
+<div class="text-[10px] uppercase leading-none opacity-60 font-black tracking-widest">Get it on</div>
+<div class="text-xl leading-none">Google Play</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-white w-full py-24 px-6 border-t border-indigo-50/50">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start gap-16 mb-20">
+<div class="flex flex-col gap-6 max-w-sm">
+<div class="text-3xl font-black text-obsidian-dark font-headline tracking-tighter">Pulse</div>
+<p class="text-on-surface-variant font-body text-base leading-relaxed">
+                    A minimalist habit tracker designed for focus and privacy. One-time payment. No subscriptions. Build the life you want, one ritual at a time.
+                </p>
+<div class="flex gap-4 mt-2">
+<button class="w-12 h-12 bg-surface-container-low border border-outline-variant/30 flex items-center justify-center rounded-xl hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined">apple</span>
+</button>
+<button class="w-12 h-12 bg-surface-container-low border border-outline-variant/30 flex items-center justify-center rounded-xl hover:bg-primary/5 hover:text-primary transition-all">
+<span class="material-symbols-outlined">play_arrow</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-16">
+<div class="flex flex-col gap-5">
+<div class="font-headline font-extrabold text-obsidian-dark uppercase text-xs tracking-widest">Product</div>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Features</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Pricing</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Methodology</a>
+</div>
+<div class="flex flex-col gap-5">
+<div class="font-headline font-extrabold text-obsidian-dark uppercase text-xs tracking-widest">Company</div>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Terms</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Contact</a>
+</div>
+<div class="flex flex-col gap-5">
+<div class="font-headline font-extrabold text-obsidian-dark uppercase text-xs tracking-widest">Support</div>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Help Center</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors text-sm font-medium" href="#">Community</a>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-8 pt-12 border-t border-indigo-50">
+<p class="text-on-surface-variant/60 font-body text-xs leading-relaxed font-medium">© 2024 Pulse Digital Sanctuary. All rights reserved.</p>
+<div class="flex gap-8">
+<div class="flex items-center gap-2 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">apple</span>
+<span class="text-[10px] font-black uppercase tracking-[0.2em]">App Store</span>
+</div>
+<div class="flex items-center gap-2 grayscale opacity-40 hover:grayscale-0 hover:opacity-100 transition-all cursor-pointer">
+<span class="material-symbols-outlined text-lg">play_arrow</span>
+<span class="text-[10px] font-black uppercase tracking-[0.2em]">Google Play</span>
+</div>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

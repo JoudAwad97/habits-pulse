@@ -1,0 +1,67 @@
+====================
+iOS APP STORE LISTING
+====================
+
+NAME (30 chars max):
+Pulse - Habit Tracker
+
+SUBTITLE (30 chars max):
+Build streaks. Pay once.
+
+PROMOTIONAL TEXT (170 chars max):
+Tired of monthly subscriptions for habit trackers? Pulse is a one-time purchase. Pay $3.99 and build habits forever. No ads, no accounts.
+
+KEYWORDS (100 chars max):
+habit,tracker,streak,routine,daily,planner,goals,no subscription,one time,offline
+
+CATEGORY:
+Primary: Health & Fitness
+Secondary: Productivity
+
+PRICE:
+Tier 2 ($3.99 USD)
+
+AGE RATING:
+4+ (no objectionable content)
+
+APP REVIEW NOTES:
+This is a simple habit tracker. All data is stored locally - no backend or account required. The app works completely offline.
+
+DESCRIPTION:
+Pulse is the habit tracker that respects your time and your wallet. Pay once, own it forever. No subscriptions. No ads. No account required.
+
+SIMPLE AND FOCUSED
+Create habits in seconds. Check them off with a single tap. See your streaks grow. That's it. No bloated features, no complicated onboarding, no upsells.
+
+TRACK YOUR STREAKS
+Watch your consistency build with beautiful streak counters and a calendar heatmap that fills up as you keep showing up. Your daily progress is always one glance away.
+
+SEE YOUR PROGRESS
+Weekly completion rates, per-habit breakdowns, and clear insights into your best and worst days. Know exactly where you're crushing it and where to improve.
+
+SMART REMINDERS
+Set per-habit reminders at the perfect time. Morning meditation reminder at 7 AM. Evening reading reminder at 9 PM. Never forget the habits that matter.
+
+YOUR DATA, YOUR DEVICE
+All your data stays on your phone. No accounts, no cloud storage, no data collection. Export your data to JSON anytime. Your habits are your business.
+
+FLEXIBLE TRACKING
+- Daily habits (every day)
+- Specific days (Mon/Wed/Fri, weekdays only, etc.)
+- Weekly targets (3 times per week, etc.)
+- Custom emoji and colors for each habit
+
+DESIGNED FOR REAL LIFE
+Miss a day? Your habit history is preserved - no guilt, no shame. Just pick up where you left off. Pulse tracks your progress, not your perfection.
+
+WHY PULSE?
+Most habit trackers charge $5-15 per month. That's $60-180 per year to check off boxes. Pulse costs $3.99 once. We believe great tools shouldn't require a monthly subscription.
+
+PRIVACY FIRST
+- No account required
+- No data collection
+- No analytics tracking
+- No ads, ever
+- Data exportable to JSON
+
+Built with care. Pay once. Build habits forever.
