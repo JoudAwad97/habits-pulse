@@ -100,12 +100,15 @@ export default function ShareScreen() {
         );
         return;
       }
-      const uri = await viewShotRef.current.capture();
-      await MediaLibrary.saveToLibraryAsync(uri);
+      const tmpUri = await viewShotRef.current.capture();
+      const fileUri = tmpUri.startsWith('file://') ? tmpUri : `file://${tmpUri}`;
+      const asset = await MediaLibrary.createAssetAsync(fileUri);
+      if (!asset) throw new Error('Failed to create asset');
       await triggerHaptic('success');
       Alert.alert('Saved!', 'Streak card saved to your camera roll.');
-    } catch (e) {
-      Alert.alert('Error', 'Failed to save image.');
+    } catch (e: any) {
+      console.error('Save to roll error:', e);
+      Alert.alert('Error', e?.message || 'Failed to save image.');
     } finally {
       setIsSharing(false);
     }
@@ -147,26 +150,43 @@ export default function ShareScreen() {
         contentContainerStyle={{ paddingHorizontal: 24, paddingBottom: 40, alignItems: 'center' }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Card preview */}
-        <View style={{ marginTop: 16, alignItems: 'center' }}>
-          <ViewShot
-            ref={viewShotRef}
-            options={{ format: 'png', quality: 1, result: 'tmpfile' }}
-          >
-            <StreakCard
-              template={template}
-              habitName={habit.name}
-              habitEmoji={habit.emoji}
-              habitColor={habit.color}
-              streakCount={habit.streak.current}
-              milestoneName={milestoneName}
-              startDate={startDateFormatted}
-              heatmapData={heatmapData}
-              format={format}
-              scale={0.28}
-            />
-          </ViewShot>
-        </View>
+        {/* Card preview — scale down tall cards to fit screen */}
+        {(() => {
+          const previewW = 340;
+          const ratio = format === 'story' ? 1920/1080 : format === 'portrait' ? 1350/1080 : 1;
+          const cardH = previewW * ratio;
+          const maxH = 420;
+          const previewScale = cardH > maxH ? maxH / cardH : 1;
+          return (
+            <View style={{
+              marginTop: 16, alignItems: 'center',
+              height: cardH * previewScale,
+              overflow: 'hidden',
+            }}>
+              <View style={{
+                transform: [{ scale: previewScale }],
+                transformOrigin: 'top center',
+              }}>
+                <ViewShot
+                  ref={viewShotRef}
+                  options={{ format: 'png', quality: 1, result: 'tmpfile' }}
+                >
+                  <StreakCard
+                    template={template}
+                    habitName={habit.name}
+                    habitEmoji={habit.emoji}
+                    habitColor={habit.color}
+                    streakCount={habit.streak.current}
+                    milestoneName={milestoneName}
+                    startDate={startDateFormatted}
+                    heatmapData={heatmapData}
+                    format={format}
+                  />
+                </ViewShot>
+              </View>
+            </View>
+          );
+        })()}
 
         {/* Template picker */}
         <View style={{ marginTop: 28, width: '100%' }}>

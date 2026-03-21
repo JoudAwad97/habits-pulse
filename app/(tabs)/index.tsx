@@ -104,6 +104,19 @@ export default function TodayScreen() {
     });
   }, [pendingMilestone, dismissMilestone, triggerReviewAfterMilestone, router]);
 
+  const handleShareStory = useCallback(() => {
+    if (!pendingMilestone) return;
+    dismissMilestone();
+    triggerReviewAfterMilestone();
+    router.push({
+      pathname: '/habit/success-story',
+      params: {
+        habitId: pendingMilestone.habitId,
+        milestone: String(pendingMilestone.milestone),
+      },
+    });
+  }, [pendingMilestone, dismissMilestone, triggerReviewAfterMilestone, router]);
+
   return (
     <SafeAreaView style={{ flex: 1, backgroundColor: isDark ? colors.background : '#FFFFFF' }}>
       {/* Header */}
@@ -299,6 +312,7 @@ export default function TodayScreen() {
           habitEmoji={pendingMilestone.habitEmoji}
           habitColor={pendingMilestone.habitColor}
           onShare={handleShareMilestone}
+          onShareStory={handleShareStory}
           onDismiss={() => {
             dismissMilestone();
             triggerReviewAfterMilestone();

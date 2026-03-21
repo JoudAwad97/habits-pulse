@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useRouter } from 'expo-router';
 import { useHabitStore } from '@/stores/habitStore';
 import type { Habit } from '@/types';
 
@@ -20,6 +21,7 @@ try {
 
 export function useNotifications() {
   const habits = useHabitStore((s) => s.habits);
+  const router = useRouter();
 
   useEffect(() => {
     requestPermissions();
@@ -28,6 +30,29 @@ export function useNotifications() {
   useEffect(() => {
     syncAllReminders(habits);
   }, [habits]);
+
+  // Handle notification taps — navigate to the habit
+  useEffect(() => {
+    if (!Notifications) return;
+
+    // Handle tap when app is in background/killed
+    Notifications.getLastNotificationResponseAsync().then((response) => {
+      const habitId = response?.notification?.request?.content?.data?.habitId;
+      if (habitId) {
+        router.push(`/habit/${habitId}`);
+      }
+    });
+
+    // Handle tap when app is in foreground/background
+    const subscription = Notifications.addNotificationResponseReceivedListener((response) => {
+      const habitId = response?.notification?.request?.content?.data?.habitId;
+      if (habitId) {
+        router.push(`/habit/${habitId}`);
+      }
+    });
+
+    return () => subscription.remove();
+  }, [router]);
 
   return { scheduleHabitReminder, cancelHabitReminders, requestPermissions };
 }

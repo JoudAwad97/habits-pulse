@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { View, Text, Pressable, Modal } from 'react-native';
 import Animated, {
   useSharedValue, useAnimatedStyle,
   withSpring, withTiming,
@@ -40,6 +40,7 @@ export const HabitCard = React.memo(function HabitCard({ habit, onToggle, isTogg
   const { isDark, colors } = useTheme();
   const checkFill = useSharedValue(habit.isCompletedToday ? 1 : 0);
   const cardScale = useSharedValue(1);
+  const [showMenu, setShowMenu] = useState(false);
 
   useEffect(() => {
     checkFill.value = withTiming(habit.isCompletedToday ? 1 : 0, {
@@ -96,7 +97,8 @@ export const HabitCard = React.memo(function HabitCard({ habit, onToggle, isTogg
     }]}>
       <Pressable
         onPress={() => router.push(`/habit/${habit.id}`)}
-        onLongPress={() => router.push(`/habit/${habit.id}`)}
+        onLongPress={() => { triggerHaptic('medium'); setShowMenu(true); }}
+        delayLongPress={400}
         style={{
           flexDirection: 'row',
           alignItems: 'center',
@@ -176,6 +178,90 @@ export const HabitCard = React.memo(function HabitCard({ habit, onToggle, isTogg
           </Animated.View>
         </Pressable>
       </Pressable>
+
+      {/* Long-press context menu */}
+      <Modal
+        visible={showMenu}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setShowMenu(false)}
+      >
+        <Pressable
+          style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'center', alignItems: 'center' }}
+          onPress={() => setShowMenu(false)}
+        >
+          <View style={{
+            width: 260,
+            borderRadius: 16,
+            backgroundColor: isDark ? colors.surface : '#FFFFFF',
+            overflow: 'hidden',
+          }}>
+            {/* Habit header */}
+            <View style={{
+              flexDirection: 'row', alignItems: 'center', gap: 10,
+              padding: 16, borderBottomWidth: 1,
+              borderBottomColor: isDark ? colors.border : '#F0F0F0',
+            }}>
+              <Text style={{ fontSize: 20 }}>{habit.emoji}</Text>
+              <Text style={{ fontFamily: 'Manrope-SemiBold', fontSize: 15, color: colors.text, flex: 1 }} numberOfLines={1}>
+                {habit.name}
+              </Text>
+            </View>
+
+            {/* Share Streak */}
+            {habit.streak.current > 0 && (
+              <Pressable
+                onPress={() => {
+                  setShowMenu(false);
+                  router.push({ pathname: '/habit/share', params: { habitId: habit.id } });
+                }}
+                style={({ pressed }) => ({
+                  flexDirection: 'row', alignItems: 'center', gap: 12,
+                  paddingHorizontal: 16, paddingVertical: 14,
+                  backgroundColor: pressed ? (isDark ? colors.border : '#F5F5F5') : 'transparent',
+                })}
+              >
+                <Ionicons name="share-outline" size={20} color={colors.primary} />
+                <Text style={{ fontFamily: 'Inter-Medium', fontSize: 15, color: colors.text }}>
+                  Share Streak
+                </Text>
+              </Pressable>
+            )}
+
+            {/* Edit Habit */}
+            <Pressable
+              onPress={() => {
+                setShowMenu(false);
+                router.push(`/habit/${habit.id}`);
+              }}
+              style={({ pressed }) => ({
+                flexDirection: 'row', alignItems: 'center', gap: 12,
+                paddingHorizontal: 16, paddingVertical: 14,
+                backgroundColor: pressed ? (isDark ? colors.border : '#F5F5F5') : 'transparent',
+              })}
+            >
+              <Ionicons name="create-outline" size={20} color={colors.textSecondary} />
+              <Text style={{ fontFamily: 'Inter-Medium', fontSize: 15, color: colors.text }}>
+                Edit Habit
+              </Text>
+            </Pressable>
+
+            {/* Cancel */}
+            <Pressable
+              onPress={() => setShowMenu(false)}
+              style={({ pressed }) => ({
+                alignItems: 'center', paddingVertical: 14,
+                borderTopWidth: 1, borderTopColor: isDark ? colors.border : '#F0F0F0',
+                backgroundColor: pressed ? (isDark ? colors.border : '#F5F5F5') : 'transparent',
+              })}
+            >
+              <Text style={{ fontFamily: 'Inter', fontSize: 15, color: colors.textSecondary }}>
+                Cancel
+              </Text>
+            </Pressable>
+          </View>
+        </Pressable>
+      </Modal>
     </Animated.View>
   );
 }, (prev, next) => {

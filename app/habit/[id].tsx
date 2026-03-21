@@ -8,6 +8,7 @@ import { ColorPicker } from '@/components/ui/ColorPicker';
 import { IconPicker } from '@/components/ui/IconPicker';
 import { FrequencyPicker } from '@/components/habits/FrequencyPicker';
 import { Button } from '@/components/ui/Button';
+import { TimePicker } from '@/components/ui/TimePicker';
 import { triggerHaptic } from '@/utils/haptics';
 import { MAX_HABIT_NAME_LENGTH } from '@/utils/constants';
 import { getPermissionStatus } from '@/hooks/useNotifications';
@@ -273,44 +274,10 @@ export default function EditHabitScreen() {
                     borderTopColor: isDark ? colors.border : '#E5E7EB',
                     padding: 16,
                   }}>
-                    <Text style={{ fontFamily: 'Inter', fontSize: 12, color: colors.textSecondary, marginBottom: 12, letterSpacing: 0.5, textTransform: 'uppercase' }}>
+                    <Text style={{ fontFamily: 'Inter', fontSize: 12, color: colors.textSecondary, marginBottom: 14, letterSpacing: 0.5, textTransform: 'uppercase' }}>
                       Reminder Time
                     </Text>
-                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-                      {[
-                        { time: '07:00', label: '7:00 AM', icon: 'sunny-outline' },
-                        { time: '08:00', label: '8:00 AM', icon: 'sunny-outline' },
-                        { time: '09:00', label: '9:00 AM', icon: 'sunny-outline' },
-                        { time: '12:00', label: '12:00 PM', icon: 'partly-sunny-outline' },
-                        { time: '18:00', label: '6:00 PM', icon: 'moon-outline' },
-                        { time: '21:00', label: '9:00 PM', icon: 'moon-outline' },
-                      ].map(({ time, label, icon }) => {
-                        const isSelected = reminderTime === time;
-                        return (
-                          <Pressable
-                            key={time}
-                            onPress={() => { setReminderTime(time); triggerHaptic('light'); }}
-                            style={{
-                              flexDirection: 'row', alignItems: 'center', gap: 6,
-                              paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12,
-                              backgroundColor: isSelected ? colors.primary : (isDark ? colors.surfaceContainer : '#EEEEF0'),
-                            }}
-                          >
-                            <Ionicons
-                              name={icon as any}
-                              size={14}
-                              color={isSelected ? '#FFFFFF' : colors.textSecondary}
-                            />
-                            <Text style={{
-                              fontFamily: isSelected ? 'Inter-Medium' : 'Inter', fontSize: 13,
-                              color: isSelected ? '#FFFFFF' : colors.text,
-                            }}>
-                              {label}
-                            </Text>
-                          </Pressable>
-                        );
-                      })}
-                    </View>
+                    <TimePicker value={reminderTime} onChange={setReminderTime} />
                   </View>
                 )}
               </View>

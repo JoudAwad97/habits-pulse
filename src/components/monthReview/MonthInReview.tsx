@@ -530,7 +530,7 @@ const ShareCard = React.forwardRef<View, {
         }} />
 
         <Text style={{ fontFamily: 'Inter', fontSize: 11, color: '#6B7280' }}>
-          Tracked with Pulse
+          Tracked with Habits Pulse
         </Text>
       </View>
 

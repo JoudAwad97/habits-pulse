@@ -129,6 +129,10 @@ function RootLayoutNav() {
           name="month-review"
           options={{ presentation: 'modal', headerShown: false }}
         />
+        <Stack.Screen
+          name="debug-notifications"
+          options={{ presentation: 'modal', headerShown: false }}
+        />
       </Stack>
     </GestureHandlerRootView>
   );

@@ -36,6 +36,7 @@ interface MilestoneOverlayProps {
   habitEmoji: string;
   habitColor: HabitColor;
   onShare: () => void;
+  onShareStory: () => void;
   onDismiss: () => void;
 }
 
@@ -46,6 +47,7 @@ export function MilestoneOverlay({
   habitEmoji,
   habitColor,
   onShare,
+  onShareStory,
   onDismiss,
 }: MilestoneOverlayProps) {
   const copy = MILESTONE_COPY[milestone];
@@ -233,6 +235,30 @@ export function MilestoneOverlay({
                 }}
               >
                 Share your achievement
+              </Text>
+            </Pressable>
+          </Animated.View>
+
+          {/* Share your story button */}
+          <Animated.View style={[{ width: '100%', marginTop: 10 }, shareStyle]}>
+            <Pressable
+              onPress={onShareStory}
+              style={{
+                borderWidth: 1.5,
+                borderColor: habitColor,
+                paddingVertical: 14,
+                borderRadius: 16,
+                alignItems: 'center',
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: 'Manrope-SemiBold',
+                  fontSize: 15,
+                  color: habitColor,
+                }}
+              >
+                Share your success story
               </Text>
             </Pressable>
           </Animated.View>

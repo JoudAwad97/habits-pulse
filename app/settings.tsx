@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { View, Text, ScrollView, Pressable, Switch, Alert, Linking } from 'react-native';
+import { View, Text, ScrollView, Pressable, Switch, Alert, Linking, Platform } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,6 +12,7 @@ import * as queries from '@/db/queries';
 import { seedDemoData } from '@/utils/demoData';
 import { triggerHaptic } from '@/utils/haptics';
 import { APP_VERSION } from '@/utils/constants';
+import * as StoreReview from 'expo-store-review';
 import type { ThemeMode } from '@/types';
 
 export default function SettingsScreen() {
@@ -214,6 +215,60 @@ export default function SettingsScreen() {
           colors={colors}
           isDark={isDark}
           onPress={() => Linking.openURL('https://pulse-habits.app/privacy')}
+        >
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </SettingRow>
+
+        {/* FEEDBACK */}
+        <SectionHeader label="Feedback" colors={colors} />
+
+        {/* Rate App */}
+        <SettingRow
+          icon="star-outline"
+          label="Rate Pulse"
+          sublabel="Leave a review on the store"
+          colors={colors}
+          isDark={isDark}
+          onPress={async () => {
+            if (await StoreReview.hasAction()) {
+              await StoreReview.requestReview();
+            } else {
+              Alert.alert('Not Available', 'In-app review is not available on this device.');
+            }
+          }}
+        >
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </SettingRow>
+
+        {/* Report a Bug */}
+        <SettingRow
+          icon="bug-outline"
+          label="Report a Bug"
+          sublabel="Send us an email"
+          colors={colors}
+          isDark={isDark}
+          onPress={() => {
+            const subject = encodeURIComponent(`Pulse Bug Report — v${APP_VERSION}`);
+            const body = encodeURIComponent(
+              `\n\n--- Device Info ---\nApp Version: ${APP_VERSION}\nPlatform: ${Platform.OS} ${Platform.Version}\n`
+            );
+            Linking.openURL(`mailto:thejoud1997@gmail.com?subject=${subject}&body=${body}`);
+          }}
+        >
+          <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+        </SettingRow>
+
+        {/* DEVELOPER */}
+        <SectionHeader label="Developer" colors={colors} />
+
+        {/* Test Notifications */}
+        <SettingRow
+          icon="notifications-outline"
+          label="Test Notifications"
+          sublabel="Preview all milestones & badges"
+          colors={colors}
+          isDark={isDark}
+          onPress={() => router.push('/debug-notifications')}
         >
           <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
         </SettingRow>

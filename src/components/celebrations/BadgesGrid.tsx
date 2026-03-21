@@ -38,7 +38,7 @@ export function BadgesGrid({ colors, isDark }: BadgesGridProps) {
         </Text>
       </View>
 
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 }}>
         {BADGES.map((badge) => {
           const isEarned = earnedIds.has(badge.id);
           const tierColor = BADGE_TIER_COLORS[badge.tier];
@@ -48,15 +48,16 @@ export function BadgesGrid({ colors, isDark }: BadgesGridProps) {
               key={badge.id}
               onPress={() => setSelectedBadge(badge)}
               style={{
-                width: '31%',
-                height: 90,
+                width: '31.5%',
+                aspectRatio: 1,
                 borderRadius: 14,
                 backgroundColor: isDark ? colors.surface : '#FFFFFF',
                 alignItems: 'center',
+                justifyContent: 'center',
                 borderWidth: isEarned ? 2 : 1,
                 borderColor: isEarned ? tierColor : isDark ? '#2D2D2D' : '#E5E7EB',
                 opacity: isEarned ? 1 : 0.5,
-                paddingTop: 14,
+                paddingTop: 8,
                 paddingBottom: 8,
               }}
             >
